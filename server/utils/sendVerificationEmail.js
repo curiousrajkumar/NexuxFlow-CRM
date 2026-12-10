@@ -19,7 +19,7 @@ const sendMail = async ({ to, subject, html, fallbackLabel, fallbackUrl }) => {
   });
 
   await transporter.sendMail({
-    from: `"NexusFlow CRM" <${SMTP_USER}>`,
+    from: `"NexuxFlow CRM" <${SMTP_USER}>`,
     to,
     subject,
     html,
@@ -44,11 +44,11 @@ const buildEmailTemplate = ({ heading, body, ctaText, ctaUrl, footer }) => `
 const sendVerificationEmail = ({ to, name, verifyUrl }) =>
   sendMail({
     to,
-    subject: 'Verify your NexusFlow CRM account',
+    subject: 'Verify your NexuxFlow CRM account',
     fallbackLabel: 'Email Verification Fallback',
     fallbackUrl: verifyUrl,
     html: buildEmailTemplate({
-      heading: `Welcome to NexusFlow CRM, ${name}!`,
+      heading: `Welcome to NexuxFlow CRM, ${name}!`,
       body: 'Please verify your email address by clicking the button below:',
       ctaText: 'Verify Email',
       ctaUrl: verifyUrl,
@@ -59,7 +59,7 @@ const sendVerificationEmail = ({ to, name, verifyUrl }) =>
 const sendPasswordResetEmail = ({ to, name, resetUrl }) =>
   sendMail({
     to,
-    subject: 'Reset your NexusFlow CRM password',
+    subject: 'Reset your NexuxFlow CRM password',
     fallbackLabel: 'Password Reset Fallback',
     fallbackUrl: resetUrl,
     html: buildEmailTemplate({

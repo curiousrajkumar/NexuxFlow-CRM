@@ -48,7 +48,7 @@ export default function Login() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-              NexusFlow CRM
+              NexuxFlow CRM
             </h1>
             <p className="text-sm text-slate-500">Sign in to manage your leads</p>
           </div>

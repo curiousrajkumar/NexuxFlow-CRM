@@ -63,7 +63,7 @@ const STEPS = [
 
 const FAQS = [
   {
-    q: 'Is NexusFlow CRM free to start?',
+    q: 'Is NexuxFlow CRM free to start?',
     a: 'Yes! Our Free plan lets you manage up to 25 active leads with status tracking and follow-up notes at ₹0/month.',
   },
   {
@@ -115,7 +115,7 @@ export default function Landing() {
             <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
               <Briefcase className="w-5 h-5" />
             </div>
-            <span className="text-lg font-bold tracking-tight">NexusFlow CRM</span>
+            <span className="text-lg font-bold tracking-tight">NexuxFlow CRM</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
@@ -429,7 +429,7 @@ export default function Landing() {
       </section>
 
       <footer className="py-8 bg-white border-t border-slate-200 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} NexusFlow CRM. All rights reserved.
+        © {new Date().getFullYear()} NexuxFlow CRM. All rights reserved.
       </footer>
     </div>
   );

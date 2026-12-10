@@ -1,8 +1,8 @@
-# NexusFlow CRM - SaaS Lead & Pipeline Management
+# NexuxFlow CRM - SaaS Lead & Pipeline Management
 
 <div align="center">
 
-![NexusFlow CRM](https://img.shields.io/badge/NexusFlow-CRM_Platform-4F46E5?style=for-the-badge)
+![NexuxFlow CRM](https://img.shields.io/badge/NexuxFlow-CRM_Platform-4F46E5?style=for-the-badge)
 
 **A modern, full-stack SaaS CRM platform for IT agencies and growing sales teams**
 
@@ -35,9 +35,9 @@
 
 ## 🎯 Overview
 
-**NexusFlow CRM** is a full-stack SaaS Customer Relationship Management application built with the MERN stack. It helps agencies and sales teams capture client leads, categorize IT service requests, track deals across an interactive Kanban pipeline, manage follow-up reminders, and monitor conversion metrics—with role-based Super Admin oversight.
+**NexuxFlow CRM** is a full-stack SaaS Customer Relationship Management application built with the MERN stack. It helps agencies and sales teams capture client leads, categorize IT service requests, track deals across an interactive Kanban pipeline, manage follow-up reminders, and monitor conversion metrics—with role-based Super Admin oversight.
 
-### Why NexusFlow CRM?
+### Why NexuxFlow CRM?
 
 - ✅ **Agency-Ready Categories**: Built-in IT & Digital service categories plus dynamic custom service input (`Others`)
 - ✅ **Visual Pipeline**: Toggle effortlessly between Table view and drag-and-drop Kanban board
@@ -216,7 +216,7 @@ This project is licensed under the **ISC License**.
 
 <div align="center">
 
-**NexusFlow CRM**
+**NexuxFlow CRM**
 
 ⭐ Star this repo if you find it helpful!
 
