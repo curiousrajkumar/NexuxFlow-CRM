@@ -278,7 +278,95 @@ export default function Leads() {
         />
       ) : (
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile Card View */}
+          <div className="md:hidden divide-y divide-slate-200">
+            {visibleLeads.length === 0 ? (
+              <div className="px-4 py-10 text-center text-sm text-slate-400">
+                No leads match your filters.
+              </div>
+            ) : (
+              visibleLeads.map((lead) => {
+                const reminder = getFollowUpStatus(lead.nextFollowUpDate, lead.status);
+                return (
+                  <div key={lead._id} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-slate-900 truncate">{lead.name}</p>
+                        <p className="text-xs text-slate-500 truncate">{lead.company || '—'}</p>
+                      </div>
+                      <select
+                        value={lead.status}
+                        onChange={(e) => handleStatusChange(lead._id, e.target.value)}
+                        className={`px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer focus:outline-none shrink-0 ${
+                          STATUS_BADGE[lead.status] || 'bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        {STATUSES.filter((s) => s !== 'All').map((s) => (
+                          <option key={s} value={s} className="bg-white text-slate-900">
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="text-xs text-slate-600 space-y-1">
+                      <p className="truncate">{lead.email}</p>
+                      <p>{lead.phone}</p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-medium">
+                        {formatLeadService(lead)}
+                      </span>
+                      <span className="text-slate-500">{lead.source}</span>
+                      {lead.nextFollowUpDate && (
+                        <span className="text-slate-500">
+                          • {new Date(lead.nextFollowUpDate).toLocaleDateString()}
+                        </span>
+                      )}
+                      {reminder && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${reminder.cls}`}
+                        >
+                          {reminder.label}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+                      <button
+                        onClick={() => setActiveNotesLead(lead)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 cursor-pointer"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        Notes ({lead.notes?.length || 0})
+                      </button>
+                      <button
+                        onClick={() => {
+                          setEditingLead(lead);
+                          setModalOpen(true);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 cursor-pointer"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => handleDelete(lead._id)}
+                        className="p-1.5 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                        title="Delete"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">

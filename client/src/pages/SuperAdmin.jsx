@@ -120,10 +120,72 @@ export default function SuperAdmin() {
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200">
           <h2 className="text-base font-semibold text-slate-900">All Clients &amp; Users</h2>
         </div>
-        <div className="overflow-x-auto">
+
+        {/* Mobile Card View */}
+        <div className="md:hidden divide-y divide-slate-200">
+          {data.users.map((u) => {
+            const sub = getSubscriptionBadge(u);
+            return (
+              <div key={u._id} className="p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-slate-900 truncate">{u.name}</p>
+                    <p className="text-xs text-slate-500 truncate">{u.email}</p>
+                  </div>
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-medium shrink-0 ${sub.cls}`}>
+                    {sub.label}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span className="text-slate-400 block mb-1">Role</span>
+                    <select
+                      value={u.role}
+                      disabled={u._id === user._id}
+                      onChange={(e) => handleUserUpdate(u._id, { role: e.target.value })}
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-medium bg-white disabled:bg-purple-50 disabled:text-purple-700 cursor-pointer"
+                    >
+                      {ROLES.map((r) => (
+                        <option key={r} value={r}>{r}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block mb-1">Plan</span>
+                    {u.role === 'superadmin' ? (
+                      <span className="inline-block py-1.5 text-xs font-medium text-purple-700">Owner (No Plan)</span>
+                    ) : (
+                      <select
+                        value={u.plan || 'Free'}
+                        onChange={(e) => handleUserUpdate(u._id, { plan: e.target.value })}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-medium bg-white cursor-pointer"
+                      >
+                        {PLANS.map((p) => (
+                          <option key={p} value={p}>{p}</option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                  <span>Leads: <strong className="text-slate-700">{u.leadCount}</strong></span>
+                  <span className="capitalize">Billing: {u.role === 'superadmin' ? '—' : u.billingCycle || 'monthly'}</span>
+                  {u.planEndDate && (
+                    <span>Expires: {new Date(u.planEndDate).toLocaleDateString()}</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">

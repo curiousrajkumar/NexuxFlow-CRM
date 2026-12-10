@@ -96,7 +96,7 @@ export default function Dashboard() {
         </div>
         <Link
           to="/leads"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors"
+          className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors"
         >
           Manage Leads
           <ArrowRight className="w-4 h-4" />
@@ -126,7 +126,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
           <h2 className="text-base font-semibold text-slate-900 mb-4">Pipeline by Status</h2>
           {stats.byStatus.length ? (
             <div className="h-64 w-full">
@@ -152,7 +152,7 @@ export default function Dashboard() {
           )}
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
           <h2 className="text-base font-semibold text-slate-900 mb-4">Leads by Source</h2>
           {stats.bySource.length ? (
             <div className="h-64 w-full">

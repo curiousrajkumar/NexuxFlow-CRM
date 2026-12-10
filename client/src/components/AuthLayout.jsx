@@ -30,7 +30,7 @@ export default function AuthLayout({ children }) {
           Back to Home
         </Link>
 
-        <div className="bg-white/95 backdrop-blur rounded-2xl shadow-sm border border-slate-200 p-8">
+        <div className="bg-white/95 backdrop-blur rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
           {children}
         </div>
       </div>

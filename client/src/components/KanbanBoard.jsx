@@ -51,7 +51,7 @@ export default function KanbanBoard({
             key={stage.key}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => handleDrop(e, stage.key)}
-            className={`bg-slate-100/80 rounded-xl border border-slate-200 border-t-4 ${stage.accent} p-3 flex flex-col min-h-[360px]`}
+            className={`bg-slate-100/80 rounded-xl border border-slate-200 border-t-4 ${stage.accent} p-3 flex flex-col min-h-[140px] md:min-h-[360px]`}
           >
             <div className="flex items-center justify-between mb-3 px-1">
               <h3 className="text-sm font-semibold text-slate-800">{stage.key}</h3>
